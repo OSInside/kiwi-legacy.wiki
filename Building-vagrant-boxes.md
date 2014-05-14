@@ -28,14 +28,19 @@ The image type must be a virtual disk formatted as a vagrant box. The required m
 ```
 
 ### Users
-vagrant requires the user root with password set to vagrant and a user vagrant which is normally used for ssh operations on this host
+vagrant requires the user root with password set to vagrant and a user vagrant which is normally used for ssh operations on this host. You can create a password hash with kiwi or any other tool you trust more :)
+
+```
+kiwi --createpassword
+```
 
 ```
 <users group='root'>
-  <user name='root' pwd='$1$UEgt7H0y$uFQj1U3Jt2DCTrkLugoB..' home='/root' shell='/bin/bash'/>
+  <user name='root' password='pwd-hash' home='/root'/>
 </users>
+
 <users group='vagrant'>
-  <user name='vagrant' home='/home/vagrant' shell='/bin/bash'/>
+  <user name='vagrant' home='/home/vagrant'/>
 </users>
 ```
 
