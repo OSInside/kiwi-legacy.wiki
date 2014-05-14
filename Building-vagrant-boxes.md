@@ -59,11 +59,13 @@ suseInsertService sshd
 ```
 
 ### sudo setup
-configure /etc/sudoers as overlay file for the vagrant user as follows:
+ensure that `/etc/sudoers` contains the following line:
 
 ```
 vagrant ALL=(ALL) NOPASSWD: ALL
 ```
+
+This can either be done with an overlay file or a simple `echo "..." >>/etc/sudoers` which gets run in the `chroot` at image build-time.
 
 ## Build the box
 In order to build call kiwi as follows
@@ -73,10 +75,38 @@ kiwi --build /tmp/my-vagrant-base-box \
 ```
 
 ## Test the box
-This requires a correct vagrant installation on your machine
+This requires a correct vagrant installation on your machine.
 ```
 cd /tmp/my-vagrant-box-result
-vagrant box add my-box *.box
+vagrant box add my-box my-box.box
+```
+
+If you want the box to have metadata similar to the boxes downloaded from https://vagrantcloud.com/ (e.g. a version number), then instead of the above you can create `my-box.json` in the same directory as the `.box` file, containing something like:
+
+```
+{
+  "name": "my-vagrant-cloud-id/my-box",
+  "description": "This box contains some cool stuff.",
+  "versions": [{
+    "version": "0.0.1",
+    "providers": [{
+      "name": "virtualbox",
+      "url": "my-box.box"
+    }]
+  }]
+}
+```
+
+and then instead of adding the box directly, add the JSON file:
+
+```
+cd /tmp/my-vagrant-box-result
+vagrant box add my-box.json
+```
+
+With either method, you can now boot the box:
+
+```
 vagrant init my-box
 vagrant up
 ```
