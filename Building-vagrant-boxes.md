@@ -71,3 +71,15 @@ In order to build call kiwi as follows
 kiwi --build /tmp/my-vagrant-base-box \
      -d /tmp/my-vagrant-box-result --type vmx
 ```
+
+## Test the box
+This requires a correct vagrant installation on your machine
+```
+cd /tmp/my-vagrant-box-result
+vagrant box add my-box *.box
+vagrant init my-box
+vagrant up
+```
+
+## References
+http://docs.vagrantup.com/v2/boxes/base.html
