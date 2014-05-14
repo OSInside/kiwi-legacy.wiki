@@ -1,10 +1,27 @@
-# Vagrant
 vagrant is a nice framework to implement consistent testing work environments based on virtualisation technologies. In order to run a system vagrant needs so called boxes. A box is a tarball containing a virtual disk image and some metadata. If you need customized boxes you need to create them somehow. There is e.g veewee which builds boxes based on autoyast
 
 With kiwi there is an alternative way to create a box. One advantage is that you can use the image description inside of the opensuse buildservice which allows maintenance and distributing of boxes. For the description  the following parts needs to be setup
+
+### Image type and format
+The image type must be a virtual disk formatted as a vagrant box. The required metadata is needed by vagrant in order to run the machine with the correct virtualization instance and its parameters
 
 ```
 <type image="vmx" ... format="vagrant">
   <vagrantconfig provider="libvirt" virtualsize="16"/>
 </type>
 ```
+
+### Users
+vagrant requires the user root with password set to vagrant and a user vagrant which is normally used for ssh operations on this host
+
+```
+<users group='root'>
+  <user name='root' pwd='$1$UEgt7H0y$uFQj1U3Jt2DCTrkLugoB..' home='/root' shell='/bin/bash'/>
+</users>
+<users group='vagrant'>
+  <user name='vagrant' home='/home/vagrant' shell='/bin/bash'/>
+</users>
+```
+
+### vagrant ssh key pairs
+To configure SSH access with the insecure keypair, place the public key into the ~/.ssh/authorized_keys file for the "vagrant" user as overlay file in your kiwi image description. You can get the keys from here: https://github.com/mitchellh/vagrant/tree/master/keys
