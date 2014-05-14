@@ -66,3 +66,8 @@ vagrant ALL=(ALL) NOPASSWD: ALL
 ```
 
 ## Build the box
+In order to build call kiwi as follows
+```
+kiwi --build /tmp/my-vagrant-base-box \
+     -d /tmp/my-vagrant-box-result --type vmx
+```
