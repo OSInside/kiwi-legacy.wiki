@@ -2,6 +2,12 @@ vagrant is a nice framework to implement consistent testing work environments ba
 
 With kiwi there is an alternative way to create a box. One advantage is that you can use the image description inside of the opensuse buildservice which allows maintenance and distributing of boxes. For the description  the following parts needs to be setup
 
+### Mandatory packages
+```
+<package name="sudo"/>
+<package name="openssh"/>
+```
+
 ### Image type and format
 The image type must be a virtual disk formatted as a vagrant box. The required metadata is needed by vagrant in order to run the machine with the correct virtualization instance and its parameters
 
@@ -29,6 +35,12 @@ To configure SSH access with the insecure keypair, place the public key into the
 place a default etc/ssh/sshd_config as overlay file containing
 ```
 UseDNS no
+```
+
+make sure your config.sh starts the sshd servce
+
+```
+suseInsertService sshd
 ```
 
 ### sudo setup
