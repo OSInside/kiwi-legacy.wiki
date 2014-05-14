@@ -1,6 +1,6 @@
 The following requires kiwi >= v5.06.88
 
-vagrant is a nice framework to implement consistent testing work environments based on virtualisation technologies. In order to run a system vagrant needs so called boxes. A box is a tarball containing a virtual disk image and some metadata. If you need customized boxes you need to create them somehow. There is e.g veewee which builds boxes based on autoyast and vagrant itself provides packer (http://packer.io). Both tools are based on the official distribution media (DVD's). If such media does not exists for reasons like if the distro is still under development or you want to use a collection of your own repositories the kiwi way of building images might be helpful.
+vagrant is a nice framework to implement consistent testing work environments based on virtualisation technologies. In order to run a system vagrant needs so called boxes. A box is a tarball containing a virtual disk image and some metadata. If you need customized boxes you need to create them somehow. There is e.g veewee which builds boxes based on autoyast and vagrant itself provides packer (http://packer.io). Both tools are based on the official distribution media (DVD's). If such media does not exists for reasons like the distro is still under development or you want to use a collection of your own repositories the kiwi way of building images might be helpful.
 
 ## Preparation
 
