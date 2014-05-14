@@ -26,9 +26,9 @@ vagrant requires the user root with password set to vagrant and a user vagrant w
 ### SSH key pairs and setup
 * To configure SSH access with the insecure keypair, place the public key into the ~/.ssh/authorized_keys file for the "vagrant" user as overlay file in your kiwi image description. You can get the keys from here: https://github.com/mitchellh/vagrant/tree/master/keys. 
 * place a default etc/ssh/sshd_config as overlay file containing
-```
-UseDNS no
-```
+  ```
+   UseDNS no
+  ```
 
 ### sudo setup
 configure /etc/sudoers as overlay file for the vagrant user as follows:
