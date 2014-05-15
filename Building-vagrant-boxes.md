@@ -7,7 +7,7 @@ vagrant is a nice framework to implement consistent testing work environments ba
 kiwi provides an example vagrant box template for openSUSE 13.1 as part of the kiwi-doc package
 
 ```
-zypper install kiwi-doc
+$ zypper install kiwi-doc
 ```
 
 ## Let's build the example template
@@ -15,8 +15,10 @@ zypper install kiwi-doc
 Once installed you can just build the vagrant box as follows
 
 ```
-cd /usr/share/doc/packages/kiwi/examples/extras
-kiwi --build suse-13.1/suse-vagrant-box -d /tmp/my-box
+$ cd /usr/share/doc/packages/kiwi/examples/extras
+
+$ kiwi --build suse-13.1/suse-vagrant-box \
+       -d /tmp/my-box
 ```
 
 ## Some words on the result
@@ -40,23 +42,35 @@ This requires a correct vagrant installation on your machine including a running
 In order to add the box this can be done in two ways. First the traditional way by just using the .box file and providing a name at the commandline
 
 ```
-cd /tmp/my-box
-vagrant box add my-box VagrantBox-openSUSE-13.1.x86_64-1.13.1.box
+$ cd /tmp/my-box
+
+$ vagrant box add my-box \
+          VagrantBox-openSUSE-13.1.x86_64-1.13.1.box
 ```
 
 And second if you want the box to have metadata similar to the boxes downloaded from https://vagrantcloud.com/ (e.g. a version number), then instead of the above call:
 
 ```
-cd /tmp/my-box
-vagrant box add VagrantBox-openSUSE-13.1.x86_64-1.13.1.json
+$ cd /tmp/my-box
+
+$ vagrant box add \
+          VagrantBox-openSUSE-13.1.x86_64-1.13.1.json
 ```
 
 With either method, you can now boot the box:
 
 ```
-cd /tmp/my-box
-vagrant init my-box
-vagrant up --provider libvirt
+$ cd /tmp/my-box
+
+$ vagrant init my-box
+
+$ vagrant up --provider libvirt
+
+$ vagrant ssh
+
+This is the Lime-JeOS 13.1 vagrant box.
+Have a lot of fun...
+vagrant@linux:~>
 ```
 
 ## References
