@@ -1,115 +1,63 @@
-The following requires kiwi >= v5.06.88
+The following requires kiwi >= v5.06.90
 
-vagrant is a nice framework to implement consistent testing work environments based on virtualisation technologies. In order to run a system vagrant needs so called boxes. A box is a tarball containing a virtual disk image and some metadata. If you need customized boxes you need to create them somehow. There is e.g veewee which builds boxes based on autoyast and vagrant itself provides packer (http://packer.io). Both tools are based on the official distribution media (DVD's). If such media does not exist for reasons like the distro is still under development or you want to use a collection of your own repositories the kiwi way of building images might be helpful.
+vagrant is a nice framework to implement consistent testing work environments based on virtualisation technologies. In order to run a system vagrant needs so called boxes. A box is a tarball containing a virtual disk image and some metadata. If you need customized boxes you need to create them somehow. There is e.g veewee which builds boxes based on autoyast and vagrant itself provides packer (http://packer.io). Both tools are based on the official distribution media (DVD's). If such media does not exist for reasons like the distro is still under development or you want to use a collection of your own repositories, the kiwi way of building images might be helpful. In addition you can use the kiwi image description as source for the openSUSE buildservice which then allows building and maintaining boxes in the buildservice as a plus
 
 ## Preparation
 
-With kiwi there is an alternative way to create a box. One advantage is that you can use the image description inside of the opensuse buildservice which allows maintenance and distributing of boxes. For the description you can start with one of the JeOS image templates provided by the kiwi-templates package and clone it.
+kiwi provides an example vagrant box template for openSUSE 13.1 as part of the kiwi-doc package
 
 ```
-kiwi --clone suse-13.1-JeOS -d /tmp/my-vagrant-base-box
+zypper install kiwi-doc
 ```
 
-Now do the following adaptions needed for vagrant
+## Let's build the example template
 
-### Mandatory packages
-```
-<package name="sudo"/>
-<package name="openssh"/>
-```
-
-### Image type and format
-The image type must be a virtual disk formatted as a vagrant box. The required metadata is needed by vagrant in order to run the machine with the correct virtualization instance and its parameters
+Once installed you can just build the vagrant box as follows
 
 ```
-<type image="vmx" ... format="vagrant">
-  <vagrantconfig provider="libvirt" virtualsize="16"/>
-</type>
+cd /usr/share/doc/packages/kiwi/examples/extras
+kiwi --build suse-13.1/suse-vagrant-box -d /tmp/my-box
 ```
 
-### Users
-vagrant requires the user root with password set to vagrant and a user vagrant which is normally used for ssh operations on this host. You can create a password hash with kiwi or any other tool you trust more :)
+## Some words on the result
 
-```
-kiwi --createpassword
-```
+As result below /tmp/my-box you will find among other files the .box and the .json files which are needed in order to add and run the box in vagrant. The .box file is a tarball containing the actual virtual disk image for the selected virtualisation provider which is in our case a qcow2 image for use with libvirt and some metadata which mostly duplicates the information from the .json file to have it packaged in one place too.
 
-```
-<users group='root'>
-  <user name='root' password='pwd-hash' home='/root'/>
-</users>
+The actual system inside of the virtual disk has to fulfill some requirements which are documented on the vagrant pages here: http://docs.vagrantup.com/v2/boxes/base.html. The kiwi template description already cared for this requirements which were:
 
-<users group='vagrant'>
-  <user name='vagrant' home='/home/vagrant'/>
-</users>
-```
+* mandatory packages, sudo, openssh and rsync
+* user root and vagrant both configured to use vagrant as password
+* integration of vagrant shh pubkey from here: https://github.com/mitchellh/vagrant/tree/master/keys
+* setup of sshd with UseDNS set to no
+* auto start of sshd at boot time
+* sudo configured to allow passwordless root permissions for vagrant user
 
-### SSH key pairs and setup
-To configure SSH access with the insecure keypair, place the public key into the ~/.ssh/authorized_keys file for the "vagrant" user as overlay file in your kiwi image description. You can get the keys from here: https://github.com/mitchellh/vagrant/tree/master/keys. 
-
-place a default etc/ssh/sshd_config as overlay file containing
-```
-UseDNS no
-```
-
-make sure your config.sh starts the sshd servce
-
-```
-suseInsertService sshd
-```
-
-### sudo setup
-ensure that `/etc/sudoers` contains the following line:
-
-```
-vagrant ALL=(ALL) NOPASSWD: ALL
-```
-
-This can either be done with an overlay file or a simple `echo "..." >>/etc/sudoers` which gets run in the `chroot` at image build-time.
-
-## Build the box
-In order to build call kiwi as follows
-```
-kiwi --build /tmp/my-vagrant-base-box \
-     -d /tmp/my-vagrant-box-result --type vmx
-```
+If you need further adaptions or you are interested in how exactly the image description looks like just go to /usr/share/doc/packages/kiwi/examples/extras/suse-13.1/suse-vagrant-box and take a look at the config.xml and the overlay root tree below the root/ directory
 
 ## Test the box
-This requires a correct vagrant installation on your machine.
-```
-cd /tmp/my-vagrant-box-result
-vagrant box add my-box my-box.box
-```
+This requires a correct vagrant installation on your machine including a running libvirtd and an up and running libvirt default network
 
-If you want the box to have metadata similar to the boxes downloaded from https://vagrantcloud.com/ (e.g. a version number), then instead of the above you can create `my-box.json` in the same directory as the `.box` file, containing something like:
+In order to add the box this can be done in two ways. First the traditional way by just using the .box file and providing a name at the commandline
 
 ```
-{
-  "name": "my-vagrant-cloud-id/my-box",
-  "description": "This box contains some cool stuff.",
-  "versions": [{
-    "version": "0.0.1",
-    "providers": [{
-      "name": "virtualbox",
-      "url": "my-box.box"
-    }]
-  }]
-}
+cd /tmp/my-box
+vagrant box add my-box VagrantBox-openSUSE-13.1.x86_64-1.13.1.box
 ```
 
-and then instead of adding the box directly, add the JSON file:
+And second if you want the box to have metadata similar to the boxes downloaded from https://vagrantcloud.com/ (e.g. a version number), then instead of the above call:
 
 ```
-cd /tmp/my-vagrant-box-result
-vagrant box add my-box.json
+cd /tmp/my-box
+vagrant box add VagrantBox-openSUSE-13.1.x86_64-1.13.1.json
 ```
 
 With either method, you can now boot the box:
 
 ```
+cd /tmp/my-box
 vagrant init my-box
-vagrant up
+vagrant up --provider libvirt
 ```
 
 ## References
-http://docs.vagrantup.com/v2/boxes/base.html
+http://docs.vagrantup.com
