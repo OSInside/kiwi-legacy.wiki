@@ -107,7 +107,9 @@ After the virsh console command you are inside the container and can proceed bui
 export PATH=/usr/bin:/sbin:/usr/sbin:/bin
 export HOME=/root
 rcnetwork start
-kiwi --build suse-SLE11-JeOS --type vmx --dest-dir /tmp/myimage --logfile terminal
+kiwi --build suse-SLE11-JeOS --type vmx \
+     --dest-dir /tmp/myimage \
+     --logfile terminal
 ```
 
 Leaving the container
