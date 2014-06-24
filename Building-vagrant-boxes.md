@@ -4,7 +4,7 @@ The following requires `kiwi` >= `v5.06.90`.
 
 ## Preparation
 
-kiwi provides an [example vagrant box template for openSUSE 13.1](https://github.com/openSUSE/kiwi/tree/master/doc/examples/extras/suse-13.1) as part of the `kiwi-doc` package
+kiwi provides an [example vagrant box template for openSUSE 13.1](https://github.com/openSUSE/kiwi/tree/master/doc/examples/extras/suse-13.1) and [SLES11 SP3](https://github.com/openSUSE/kiwi/tree/master/doc/examples/extras/suse-SLES11) as part of the `kiwi-doc` package
 
     $ zypper install kiwi-doc
 
