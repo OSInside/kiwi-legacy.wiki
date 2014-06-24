@@ -41,7 +41,9 @@ kiwi --prepare suse-SLE11-JeOS \
      --add-package kiwi-desc-netboot
 ```
 
-if kiwi is installed on your build host the above call can be done on your build host. Alternatively you can build the sle11 rootfs somewhere else and provide it to the build host. If some software is missing and you need to install more packages into the container rootfs this can be done with kiwi as follows:
+if kiwi is installed on your build host and the host provides all relevant tools to bootstrap a sle11 rootfs the above call can be done on your build host. Alternatively you can build the sle11 rootfs somewhere else and provide it to the build host. With regards to SLE12 we already know that the rpm database is incompatible with the database format on SLE11. The necessary db45 tools to perform a dump/reload by kiwi are not available on SLE12. Thus in this case you might want to use an openSUSE host to build the sle11 rootfs and distribute it.
+
+If some software is missing and you need to install more packages into the container rootfs this can be done with kiwi as follows:
 
 ```
 kiwi --upgrade /tmp/container.sles11.rootfs --add-package <some-package>
