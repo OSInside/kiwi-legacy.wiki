@@ -6,7 +6,7 @@ sometimes it makes sense to build the image not directly on the host system but 
 Container solution
 ===================
 
-Beside the way to build in a full virtual system there is also the possibility to use linux containers. The container approach allows a bit more flexibility accessing the build results and does require less system resources. The suggested solution here is based on the libvirt LXC implementation. Thus make sure you have the following packages installed:
+Beside the way to build in a full virtual system there is also the possibility to use linux containers. The container approach allows a bit more flexibility accessing the build results and does require less system resources. The suggested solution here is based on the libvirt LXC implementation. Thus make sure you have the following packages installed on your build host:
 
 - libvirt >= 1.2.5
 - libvirt-daemon >= 1.2.5
@@ -28,7 +28,7 @@ There is not more you need to setup on your build host
 Build a container
 =================
 
-All you need to run a container is the root filesystem of the container. In this example we need a sles11 root filesystem which includes kiwi and a default dhcp network setup. We assume an environment which allows to setup the network via dhcp. If this is not the case one can change the network setup manually in the newly created root filesystem afterwards. As a base we use the suse-SLE11-JeOS description
+All you need to run a container is the root filesystem of the container. In this example we need a sles11 root filesystem which includes kiwi and a default dhcp network setup. We assume an environment which allows to setup the network via dhcp. If this is not the case one can change the network setup manually in the newly created root filesystem afterwards. As a base we use the suse-SLE11-JeOS description provided by the kiwi-templates package
 
 ```
 kiwi --prepare suse-SLE11-JeOS \
@@ -101,9 +101,11 @@ virsh -c lxc:/// console sles11
 Build inside the container
 ===========================
 
-After the virsh console command you are inside the container and can proceed building an image. A few steps to call kiwi are needed before:
+After the virsh console command you are inside the container and can proceed building an image. A few steps to actually call kiwi are needed in the console before:
 
 ```
+# inside lxc:console
+
 export PATH=/usr/bin:/sbin:/usr/sbin:/bin
 export HOME=/root
 rcnetwork start
