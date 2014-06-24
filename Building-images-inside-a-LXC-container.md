@@ -110,6 +110,8 @@ After the virsh console command you are inside the container and can proceed bui
 
 export PATH=/usr/bin:/sbin:/usr/sbin:/bin
 export HOME=/root
+# need at least some loop device nodes, could also be created manually
+mount -t devtmpfs devtmpfs /dev
 rcnetwork start
 kiwi --build suse-SLE11-JeOS --type vmx \
      --dest-dir /tmp/myimage \
@@ -146,6 +148,7 @@ In the example above we manually entered the container console and called the ne
 
   #!/bin/bash
   export PATH=/usr/bin:/sbin:/usr/sbin:/bin
+  mount -t devtmpfs devtmpfs /dev
   rcnetwork start
   sleep 5
   kiwi $@
