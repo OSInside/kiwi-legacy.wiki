@@ -140,7 +140,13 @@ virsh -c lxc:/// destroy sles11
 Accessing build results
 ========================
 
-The result of the build with regards to the kiwi command called inside the container and our container domain setup is directly accessible in /tmp/myimage on the host
+The result of the build with regards to the kiwi command called inside the container and our container domain setup is directly accessible in:
+
+```
+/tmp/myimage
+```
+
+on the host (outside of the container)
 
 
 Automate the build process
