@@ -155,21 +155,18 @@ In the example above we manually entered the container console and called the ne
   ecode=$?
   rcnetwork stop
   sleep 5
+  umount /dev
   exit $ecode
   ```
 
-- call kiwi using virsh command
+- call kiwi using virsh commands
 
   ```
-  virsh -c lxc:/// lxc-enter-namespace sles11 -- \
+  virsh -c lxc:/// create /tmp/container.domain.xml
+  virsh -c lxc:/// lxc-enter-namespace sles11 --noseclabel -- \
       /usr/sbin/kiwi_lxc \
        --build suse-SLE11-JeOS --type vmx \
-       --dest-dir /tmp/myimage \
+       --destdir /tmp/myimage \
        --logfile terminal
-  ```
-
-- make sure container gets destroyed
-
-  ```
   virsh -c lxc:/// destroy sles11
   ```
