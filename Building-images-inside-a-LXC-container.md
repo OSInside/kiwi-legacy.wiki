@@ -60,8 +60,14 @@ chroot /tmp/container.sles11.rootfs /bin/bash
 Container domain
 ================
 
-Given the container rootfs has everything we need to build with kiwi inside we now need to setup everything for the start of the container. In order to run a container you need to provide a libvirt domain configuration. To allow building images within that domain this configuration file looks like the following.
+Given the container rootfs has everything we need to build with kiwi inside we now need to setup everything for the start of the container. In order to run a container you need to provide a libvirt domain configuration. Among other parts the two most important settings are:
 
+- binding of /tmp/container.sles11.rootfs to / inside the container
+- binding of /tmp to /tmp inside the container
+
+With the last binding we make sure all data written to /tmp inside the container is directly
+accessible in /tmp outside of the container. We use this when we call kiwi inside the container
+with the --destdir option set to a path in /tmp
 ```
 <domain type='lxc'>
   <features>
@@ -84,6 +90,10 @@ Given the container rootfs has everything we need to build with kiwi inside we n
     <filesystem type='mount'>
       <source dir='/tmp/container.sles11.rootfs'/>
       <target dir='/'/>
+    </filesystem>
+    <filesystem type='mount'>
+      <source dir='/tmp'/>
+      <target dir='/tmp'/>
     </filesystem>
     <interface type='network'>
       <source network='default'/>
@@ -130,11 +140,8 @@ virsh -c lxc:/// destroy sles11
 Accessing build results
 ========================
 
-The result of the build with regards to the kiwi command called inside the container is stored in the container rootfs below /tmp/myimage. Outside of the container this would be the path
+The result of the build with regards to the kiwi command called inside the container and our container domain setup is directly accessible in /tmp/myimage on the host
 
-```
-/tmp/container.sles11.rootfs/tmp/myimage
-```
 
 Automate the build process
 ==========================
