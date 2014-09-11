@@ -8,6 +8,8 @@ kiwi provides an [example vagrant box template for openSUSE 13.1](https://github
 
     $ zypper install kiwi-doc
 
+See also the [XML schema documentation](http://doc.opensuse.org/projects/kiwi/schema-doc/kiwi_xsd.html), in particular [the section on the `<vagrantconfig>` element](http://doc.opensuse.org/projects/kiwi/schema-doc/kiwi_xsd.html#vagrantconfig).
+
 ## Let's build the example template
 
 Once installed you can just build the vagrant box as follows
