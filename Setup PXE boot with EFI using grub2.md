@@ -1,5 +1,4 @@
-Motivation
-==========
+# Motivation
 
 Booting over the network requires a dhcp server to hand over a loader
 suitable for the firmware of the network client. While there are still
@@ -18,8 +17,7 @@ I assume all the necessary preparations to netboot a BIOS based client
 have all been done and are working. Thus the article describes the
 required changes
 
-Creation of a netboot grub2 config file
-=======================================
+## Creation of a netboot grub2 config file
 
 In order to support EFI boot we use the grub2 bootloader and create
 an efi image containing an embedded configuration file and all required
@@ -67,8 +65,7 @@ menuentry 'Linux diskless' --class os {
 ----end----
 ```
 
-Create a standalone (static) efi image
-=======================================
+## Create a standalone (static) efi image
 
 The static efi image represents the former pxelinux.0 loader and must
 be a static efi image which can be just called by EFI. The machine
@@ -85,8 +82,7 @@ grub2-mkstandalone \
 boot/grub/grub.cfg
 ```
 
-Update the DHCP server config
-=============================
+## Update the DHCP server config
 
 The DHCP server now has to deliver our static efi image. Therefore
 the config needs to be adapted. I normally use dnsmasq which means
@@ -96,8 +92,7 @@ the following change in dnsmasq.conf
 dhcp-option=option:Bootfile-name,"/srv/tftpboot/bootx64.efi"
 ```
 
-Test booting with a virtual network client
-==========================================
+## Test booting with a virtual network client
 
 If you do not have a real EFI network client at hand you can use qemu
 with a virtual EFI firmware as follows:
@@ -128,8 +123,7 @@ brctl addif br0 $1
 if your setup is different make sure the client has access to the DHCP
 server and can download data via tftp.
 
-Some words on the TFTP server
-=============================
+## Some words on the TFTP server
 
 Unfortunately I ran into some trouble when using atftp as the server to
 provide the boot data. I think this is because of errors in the grub2
