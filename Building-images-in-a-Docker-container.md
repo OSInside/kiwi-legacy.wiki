@@ -112,11 +112,8 @@ Finally start the docker daemon
 systemctl restart docker
 ```
 
-Downloading kiwi build box and import to docker
-===============================================
-
-All of the following should be done as the user who is intended to
-build images.
+Download kiwi build box
+=======================
 
 In order to build contained the docker container system
 has to start a privileged system container. Such a container must be
@@ -124,16 +121,23 @@ imported before docker can do this. For the purpose of calling kiwi inside
 of such a container I have built them as a service for customers here:
 [KIWI-Build-Boxes](http://download.opensuse.org/repositories/Virtualization:/Appliances:/Images/images)
 
-Download the .tar.bz2 file which starts with Docker-openSUSE-13.1. As of today
-I have build the container box based on openSUSE 13.1. This system is able to
-build images for the openSUSE distributions >= 13.1 as well as for
-SLE11, SLE12 and RHEL6, RHEL7. Once you have downloaded the container
-unpack the tarball. Inside of the tarball there is the real docker
-container image which itself is also a tarball and needed for the
-following docker import command
+As the user who is intented to build images download the .tar.bz2 file which
+starts with Docker-openSUSE-13.1. As of today I have build the container
+box based on openSUSE 13.1. This system is able to build images for the
+openSUSE distributions >= 13.1 as well as for SLE11, SLE12 and RHEL6,
+RHEL7. Once you have downloaded the container unpack the tarball.
+Inside of the tarball there is the real docker container image which
+itself is also a tarball and needed for the docker import command
+
+Import kiwi build box
+=======================
+
+Importing images to docker is done by the following command which also
+should be done as the user who is intented to build images
 
 ```
-$ cat Docker-openSUSE-13.1-docker.*.tar.xz | docker import - kiwi-build-box:new
+$ cat Docker-openSUSE-13.1-docker.*.tar.xz |\
+  docker import - kiwi-build-box:new
 ```
 
 If you have completed this step you are ready for building contained :)
