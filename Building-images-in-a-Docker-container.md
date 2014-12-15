@@ -63,8 +63,8 @@ mkdir -p ~/.dice/key
 cp -a /usr/share/doc/packages/dice/key/vagrant ~/.dice/key
 ```
 
-Installing docker
-==================
+Installing and setup docker
+===========================
 
 on openSUSE >= 13.1 and SLES12 docker is part of the distribution and
 can be easily installed with zypper. The following requires root
@@ -87,6 +87,31 @@ docker:x:496:builduser
 
 You have to logout and login again to make such a change effective
 
+Once this is done you need to setup the docker storage backend.
+By default docker uses the device mapper to manage the storage for
+the containers it starts. Unfortunately this does not work if the
+container builds images because then you run into conflicts with
+tools like kpartx which itself maps devices using the device mapper.
+Fortunately there is a solution for docker which allows us to use
+btrfs as the storage backend. In order to setup this perform the
+following as root user:
+
+```
+$ qemu-img create /var/lib/docker-storage.btrfs 20g
+$ mkfs.btrfs /var/lib/docker-storage.btrfs
+$ mkdir -p /var/lib/docker
+$ mount /var/lib/docker-storage.btrfs /var/lib/docker
+
+$ vi /etc/fstab
+/var/lib/docker-storage.btrfs /var/lib/docker btrfs defaults 0 0
+```
+
+Finally start the docker daemon
+
+```
+systemctl restart docker
+```
+
 Downloading kiwi build box and import to docker
 ===============================================
 
@@ -99,10 +124,13 @@ imported before docker can do this. For the purpose of calling kiwi inside
 of such a container I have built them as a service for customers here:
 [KIWI-Build-Boxes](http://download.opensuse.org/repositories/Virtualization:/Appliances:/Images/images)
 
-Download the .tar.bz2 file which starts with Docker-openSUSE-13.1. Once you
-have downloaded the container unpack the tarball. Inside of the tarball there
-is the real docker container image which itself is also a tarball and needed
-for the following docker import command
+Download the .tar.bz2 file which starts with Docker-openSUSE-13.1. As of today
+I have build the container box based on openSUSE 13.1. This system is able to
+build images for the openSUSE distributions >= 13.1 as well as for
+SLE11, SLE12 and RHEL6, RHEL7. Once you have downloaded the container
+unpack the tarball. Inside of the tarball there is the real docker
+container image which itself is also a tarball and needed for the
+following docker import command
 
 ```
 $ cat Docker-openSUSE-13.1-docker.*.tar.xz | docker import - kiwi-build-box:new
