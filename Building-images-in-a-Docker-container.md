@@ -156,8 +156,8 @@ Let's use an openSUSE 13.1 JeOS as example:
 $ rsync -zavL /usr/share/kiwi/image/suse-13.1-JeOS /tmp/
 ```
 
-Add a Dicefile to your description
-==================================
+Add a Dicefile
+==============
 
 The Dicefile is the configuration file for the dice buildsystem. All it needs
 to know is the location and user of the ssh key in order to be able to access the container.
@@ -171,8 +171,8 @@ Dice.configure do |config|
 end
 ```
 
-Add Vagrantfile to your description
-===================================
+Add a Vagrantfile
+=================
 
 Once you call dice to build the image it will call vagrant to bring up the
 container. In order to allow vagrant to do this we have to tell vagrant that
