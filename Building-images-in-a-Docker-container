@@ -1,4 +1,5 @@
-# Motivation
+Motivation
+==========
 
 when building images issues like the following short list could appear
 
@@ -17,7 +18,8 @@ This short article describes how you can perform the build process in
 a docker container using the dice containment build system which is
 available for the kiwi image builder
 
-## Preparation
+Preparation
+===========
 
 In order to build contained the following components are needed:
 
@@ -28,14 +30,16 @@ In order to build contained the following components are needed:
 4. docker ready kiwi build containers
 
 
-### Installing vagrant
+Installing vagrant
+==================
 
 Installing vagrant is documented well here:
 https://docs.vagrantup.com/v2/installation/index.html
 At the time writing this article I have used the vagrant
 package: vagrant-1.6.5-1.x86_64. This step requires root permissions
 
-### Installing and setup dice
+Installing and setup dice
+=========================
 
 dice is available as packages in the buildservice project here
 http://download.opensuse.org/repositories/Virtualization:/Appliances
@@ -59,7 +63,8 @@ mkdir -p ~/.dice/key
 cp -a /usr/share/doc/packages/dice/key/vagrant ~/.dice/key
 ```
 
-### Installing docker
+Installing docker
+==================
 
 on openSUSE >= 13.1 and SLES12 docker is part of the distribution and
 can be easily installed with zypper. The following requires root
@@ -82,7 +87,8 @@ docker:x:496:builduser
 
 You have to logout and login again to make such a change effective
 
-### Downloading kiwi build box and import to docker
+Downloading kiwi build box and import to docker
+===============================================
 
 All of the following should be done as the user who is intended to
 build images.
@@ -107,14 +113,16 @@ $ cat Docker-openSUSE-13.1-docker.*.tar.xz | docker import - kiwi-build-box:new
 
 If you have completed this step you are ready for building contained :)
 
-## Flavour the kiwi image description to build with dice
+Flavour the kiwi image description to build with dice
+=====================================================
 
 If you build contained there is no need to have kiwi installed on the host
 system because kiwi is part of the container and is called only there.
 However a kiwi image description as well as some metadata how to run
 the container is required as input data.
 
-### Select a kiwi template
+Select a kiwi template
+======================
 
 If you don't have a kiwi description select one from the templates
 Let's use an openSUSE 13.1 JeOS as example:
@@ -123,7 +131,8 @@ Let's use an openSUSE 13.1 JeOS as example:
 $ rsync -zavL /usr/share/kiwi/image/suse-13.1-JeOS /tmp/
 ```
 
-### Add a Dicefile to your description
+Add a Dicefile to your description
+==================================
 
 The Dicefile is the configuration file for the dice buildsystem. All it needs
 to know is the location and user of the ssh key in order to be able to access the container.
@@ -137,7 +146,8 @@ Dice.configure do |config|
 end
 ```
 
-### Add Vagrantfile to your description
+Add Vagrantfile to your description
+===================================
 
 Once you call dice to build the image it will call vagrant to bring up the
 container. In order to allow vagrant to do this we have to tell vagrant that
@@ -161,7 +171,8 @@ end
 
 Now you are done and ready to build
 
-## Finally build the image
+Finally build the image
+=======================
 
 ```
 dice build /tmp/suse-13.1-JeOS
