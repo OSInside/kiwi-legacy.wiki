@@ -138,8 +138,8 @@ $ cat Docker-openSUSE-13.1-docker.*.tar.xz | docker import - kiwi-build-box:new
 
 If you have completed this step you are ready for building contained :)
 
-Flavour the kiwi image description to build with dice
-=====================================================
+Build with dice
+================
 
 If you build contained there is no need to have kiwi installed on the host
 system because kiwi is part of the container and is called only there.
