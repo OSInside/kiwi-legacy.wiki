@@ -97,10 +97,7 @@ In order to build contained the docker container system
 has to start a privileged system container. Such a container must be
 imported before docker can do this. For the purpose of calling kiwi inside
 of such a container I have built them as a service for customers here:
-
-```
-$ [KIWI-Build-Boxes](http://download.opensuse.org/repositories/Virtualization:/Appliances:/Images/images)
-```
+[KIWI-Build-Boxes](http://download.opensuse.org/repositories/Virtualization:/Appliances:/Images/images)
 
 Download the .tar.bz2 file which starts with Docker-openSUSE-13.1. Once you
 have downloaded the container unpack the tarball. Inside of the tarball there
