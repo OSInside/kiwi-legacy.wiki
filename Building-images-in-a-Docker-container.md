@@ -104,6 +104,9 @@ $ mount /var/lib/docker-storage.btrfs /var/lib/docker
 
 $ vi /etc/fstab
 /var/lib/docker-storage.btrfs /var/lib/docker btrfs defaults 0 0
+
+$ vi /etc/sysconfig/docker
+DOCKER_OPTS="-s btrfs"
 ```
 
 Finally start the docker daemon
