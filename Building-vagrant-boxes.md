@@ -1,4 +1,4 @@
-# Building vagrant boxes
+# Motivation
 
 [Vagrant](http://vagrantup.com) is a nice framework to implement consistent testing work environments based on virtualisation technologies. In order to run a system vagrant needs so called boxes. A box is a tarball containing a virtual disk image and some metadata.  If you need customized boxes you need to create them somehow. There is e.g. [veewee](https://github.com/jedi4ever/veewee) which builds boxes based on `autoyast`, and Vagrant itself provides [Packer](http://packer.io).  Both tools are based on the official distribution media (DVDs).  If such media does not exist for reasons like the distro is still under development or you want to use a collection of your own repositories, the kiwi way of building images might be helpful.  In addition you can use the kiwi image description as source for the [Open Build Service](http://openbuildservice.org/) which then allows building and maintaining boxes in the Build Service as a plus.
 
