@@ -167,14 +167,13 @@ Adding a Dicefile
 =================
 
 The Dicefile is the configuration file for the dice buildsystem. All it needs
-to know is the location and user of the ssh key in order to be able to access the container:
+to know is the username to access the container:
 
 ```
 $ vi /tmp/suse-13.1-JeOS/Dicefile
 
 Dice.configure do |config|
   config.ssh_user = "vagrant"
-  config.ssh_private_key = File.join(ENV["HOME"], ".dice/key/vagrant")
 end
 ```
 
