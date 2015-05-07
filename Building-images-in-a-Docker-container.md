@@ -47,7 +47,7 @@ image description template to build an image from.
 The following commands require root permissions:
 
 ```
-$ zypper in [appropriate-distro-from-Virtualization-Appliances]
+$ zypper ar [appropriate-distro-from-Virtualization-Appliances]
 $ zypper in dice kiwi-templates
 ```
 
