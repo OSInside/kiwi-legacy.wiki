@@ -151,7 +151,7 @@ to know is the username to access the container. Create the file
    config.ssh_user = "vagrant"
    end
 
-== Adding a Vagrantfile
+=== Adding a Vagrantfile
 
 Once you call dice to build the image it will call vagrant to bring up the
 container. In order to allow vagrant to do this we have to tell vagrant that
@@ -173,7 +173,7 @@ following content:
 
 Now you are done and ready to build.
 
-== Building the image
+=== Building the image
 
     dice build /tmp/suse-13.1-JeOS
     dice status /tmp/suse-13.1-JeOS
