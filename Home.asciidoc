@@ -1,7 +1,7 @@
 == image::https://github.com//openSUSE/kiwi/wiki/images/Icon-wiki.png[] Welcome to the KIWI Portal
 
-* link:https://github.com//openSUSE/kiwi/wiki/Building-images-in-a-Docker-container
-* link:https://github.com//openSUSE/kiwi/wiki/Building-images-inside-an-LXC-container
-* link:https://github.com//openSUSE/kiwi/wiki/Building-vagrant-boxes
+* link:wiki/Building-images-in-a-Docker-container
+* link:kiwi/wiki/Building-images-inside-an-LXC-container
+* link:openSUSE/kiwi/wiki/Building-vagrant-boxes
 * link:https://github.com//openSUSE/kiwi/wiki/Setup-PXE-boot-with-EFI-Using-GRUB2
 
