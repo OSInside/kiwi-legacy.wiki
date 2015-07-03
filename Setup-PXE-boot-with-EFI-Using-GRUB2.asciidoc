@@ -119,7 +119,7 @@ If your setup is different make sure the client has access to the DHCP
 server and can download data via +tftp+.
 
 
-.*TFTP Servers +atftp+ and +in.tftpd+
+.*TFTP Servers +atftp+ and +in.tftpd+*
 [TIP]
 ===============================
 Unfortunately I ran into some trouble when using atftp as the server to
