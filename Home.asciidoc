@@ -1,4 +1,4 @@
-== image:wiki/images/Icon-wiki.png Welcome to the KIWI Portal
+== image::wiki/images/Icon-wiki.png Welcome to the KIWI Portal
 
 image::https://github.com/openSUSE/kiwi/wiki/images/Icon-wiki.png[]
 
