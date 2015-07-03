@@ -1,0 +1,225 @@
+== Motivation
+
+Sometimes it makes sense to build the image not directly on the host system
+but inside a container which&mdash;to some degree&mdash;protects the build
+from the host and also establishes a proper build environment to successfully
+build the image with regards to tools required to do this job.
+
+One scenario where this makes sense is if your host system does not provide
+tools required to build the image. An example would be building a SLES 11 image
+on a SLES 12 build host: SLES 11 uses the +grub-legacy+ bootloader, while SLES 12
+uses +grub2+. Providing +grub-legacy+ on SLES 12 is not only difficult, but
+will also taint your build host with tools you only need to build an image for
+an older distribution.
+
+== Container Solution
+
+Apart from building images in a fully virtual system there is also the
+possibility to use linux containers. The container approach allows a bit more
+flexibility when accessing the build results and requires less system
+resources. The solution suggested here is based on the libvirt LXC
+implementation. Thus make sure you have the following packages installed on
+your build host: 
+
+- +libvirt >= 1.2.5+
+- +libvirt-daemon >= 1.2.5+
+- +libvirt-daemon-lxc >= 1.2.5+
+- +libvirt-daemon-driver-lxc >= 1.2.5+
+
+== Host Setup
+
+Once your host has the relevant libvirt software installed, you need to start
+the libvirt daemon. Finish the host setup by activating the default bridge
+network setup to allow access to the network from inside the container.
+
+[source,shell]
+----
+sudo systemctl start libvirtd.service
+sudo virsh net-start default
+----
+
+== Building a Container
+
+All you need to run a container is the root filesystem of the container. In
+this example we set up a SLES 11 root filesystem which includes kiwi and a
+default DHCP network setup. We assume an environment which allows to setup the
+network via dhcp. If this is not the case one can change the network setup
+manually in the newly created root filesystem afterwards. As a base we use the
++suse-SLE11-JeOS+ description provided by the kiwi-templates package.
+
+[source,shell]
+----
+kiwi --prepare suse-SLE11-JeOS \
+     --root /tmp/container.sles11.rootfs \
+     --add-package kiwi \
+     --add-package kiwi-templates \
+     --add-package kiwi-desc-vmxboot \
+     --add-package kiwi-desc-isoboot \
+     --add-package kiwi-desc-oemboot \
+     --add-package kiwi-desc-netboot
+----
+
+If kiwi is installed on your build host and the host provides all relevant
+tools to bootstrap a SLES 11 rootfs the above call can be done on your build
+host. Alternatively you can build the SLES 11 root filesystem somewhere else
+and import it to the build host.
+
+.Building a SLES 11 Root Filesystem
+[NOTE]
+It is not possible to build a SLES 11 root filesystem on a SLES 12 host. The
+rpm database is not compatible with the database format on
+SLES 11. Furthermore, the +db45+ tools required to perform a dump/reload by
+kiwi are not available on SLES 12. In this case you might
+want to use an openSUSE host to build the SLES 11 root filessystem and import
+it to te SLES 12 host. 
+
+If you need to install additional packages into the container root filesystem
+this can be done with kiwi as follows:
+
+[source,shell]
+----
+kiwi --upgrade /tmp/container.sles11.rootfs --add-package <some-package>
+----
+
+Changing a configuration file in the container root filessystem can be done in
+a changeroot environment:
+
+[source,shell]
+----
+chroot /tmp/container.sles11.rootfs /bin/bash
+==> vi <some-config-file>
+----
+
+== Setting up the Container Domain
+
+Before setting up the container domain, make sure the root filesystem has
+everything required to build images with kiwi.
+
+In order to run a container you need to provide a libvirt domain
+configuration. The two most important settings are: 
+
+- binding of '/tmp/container.sles11.rootfs' to '/' inside the container
+- binding of '/tmp' to '/tmp' inside the container
+
+With the last binding we make sure all data written to '/tmp' inside the
+container is directly accessible in '/tmp' outside of the container. We use
+this when we call kiwi inside the container with the `--destdir` option set to
+a path in '/tmp'. Create '/tmp/container.domain.xml' with the following content:
+
+[source,xml]
+----
+<domain type='lxc'>
+  <features>
+    <capabilities>
+      <mknod state="on"/>
+    </capabilities>
+  </features>
+  <name>sles11</name>
+  <memory>32768</memory>
+  <os>
+    <type arch='x86_64'>exe</type>
+    <init>/bin/bash</init>
+  </os>
+  <vcpu>1</vcpu>
+  <clock offset='utc'/>
+  <on_poweroff>destroy</on_poweroff>
+  <on_crash>destroy</on_crash>
+  <devices>
+    <emulator>/usr/lib64/libvirt/libvirt_lxc</emulator>
+    <filesystem type='mount'>
+      <source dir='/tmp/container.sles11.rootfs'/>
+      <target dir='/'/>
+    </filesystem>
+    <filesystem type='mount'>
+      <source dir='/tmp'/>
+      <target dir='/tmp'/>
+    </filesystem>
+    <interface type='network'>
+      <source network='default'/>
+    </interface>
+    <console type='pty' />
+  </devices>
+</domain>
+----
+
+Start the container and get access to its console with the following commands:
+
+[source,shell]
+----
+virsh -c lxc:/// create /tmp/container.domain.xml
+virsh -c lxc:/// console sles11
+----
+
+== Building an Image Inside the Container
+
+Execute the following commands in the LXC console to run kiwi inseide the
+container:  
+
+[source,shell]
+----
+# inside lxc:console
+
+export PATH=/usr/bin:/sbin:/usr/sbin:/bin
+export HOME=/root
+# need at least some loop device nodes, could also be created manually
+mount -t devtmpfs devtmpfs /dev
+rcnetwork start
+kiwi --build suse-SLE11-JeOS --type vmx \
+     --dest-dir /tmp/myimage \
+     --logfile terminal
+[source,shell]
+----
+
+== Leaving the Container
+
+To leave and shut down the container, either exit the shell initially started
+in the container, or execute the following command:
+
+[source,shell]
+----
+virsh -c lxc:/// destroy sles11
+----
+
+== Accessing the Build Results
+
+By binding the '/tmp' directory of the host system into the container and
+writing the image kiwi generated to '/tmp/myimage', the build result can be
+accessed directly on the host system in the directory '/tmp/myimage'.
+
+== Automating the Build Process
+
+In the example above we manually entered the container console and manually
+entered the commands for building the image. In order to control the call
+without accessing the LXC console the following steps are needed:
+
+1. Write a wrapper script '/tmp/container.sles11.rootfs/usr/sbin/kiwi_lxc'
+with the following content:
++
+[source,shell]
+----
+  vi /tmp/container.sles11.rootfs/usr/sbin/kiwi_lxc
+
+  #!/bin/bash
+  export PATH=/usr/bin:/sbin:/usr/sbin:/bin
+  mount -t devtmpfs devtmpfs /dev
+  rcnetwork start
+  sleep 5
+  kiwi $@
+  ecode=$?
+  rcnetwork stop
+  sleep 5
+  umount /dev
+  exit $ecode
+----
+2. Call kiwi using the following +virsh+ commands:
++
+[source,shell]
+----
+  virsh -c lxc:/// create /tmp/container.domain.xml
+  virsh -c lxc:/// lxc-enter-namespace sles11 --noseclabel -- \
+      /usr/sbin/kiwi_lxc \
+       --build suse-SLE11-JeOS --type vmx \
+       --destdir /tmp/myimage \
+       --logfile terminal
+  virsh -c lxc:/// destroy sles11
+----
