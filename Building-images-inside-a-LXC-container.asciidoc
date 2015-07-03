@@ -167,7 +167,6 @@ rcnetwork start
 kiwi --build suse-SLE11-JeOS --type vmx \
      --dest-dir /tmp/myimage \
      --logfile terminal
-[source,shell]
 ----
 
 == Leaving the Container
@@ -197,8 +196,6 @@ with the following content:
 +
 [source,shell]
 ----
-  vi /tmp/container.sles11.rootfs/usr/sbin/kiwi_lxc
-
   #!/bin/bash
   export PATH=/usr/bin:/sbin:/usr/sbin:/bin
   mount -t devtmpfs devtmpfs /dev
