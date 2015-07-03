@@ -14,7 +14,7 @@ is still too much connection to the host system a build should happen in a
 dedicated virtual or physical machine.
 
 This short article describes how you can perform the build process in
-a docker container using the dice containment build system for the kiwi image
+a Docker container using the dice containment build system for the kiwi image
 builder.
 
 == Preparation
@@ -29,13 +29,13 @@ environment:
 4. +docker-ready+ kiwi build containers
 
 
-=== Installing vagrant
+=== Installing +vagrant+
 
 Installing +vagrant+ is well documented at
 https://docs.vagrantup.com/v2/installation/index.html At the time this article
 was written the package vagrant-1.6.5-1.x86_64 was used.
 
-=== Installing and setting up dice
+=== Installing and Setting up +dice+
 
 
 +dice+ packages are available the respective buildservice project at http://download.opensuse.org/repositories/Virtualization:/Appliances.
@@ -55,9 +55,9 @@ containers running locally. The following commands should not be executed as
 	mkdir -p ~/.dice/key
 	cp -a /usr/share/doc/packages/dice/key/vagrant ~/.dice/key
 
-=== Installing and setting up docker
+=== Installing and Setting up Docker
 
-On openSUSE >= 13.1 and SLES12 docker is part of the distribution and
+On openSUSE >= 13.1 and SLES12 Docker is part of the distribution and
 can easily be installed with zypper:
 
 	sudo zypper in docker
@@ -66,19 +66,19 @@ It is not recommended using older openSUSE or SLES distributions, since the
 procedure described here has not been tested on older distributions. 
 
 Make sure that the user who is intended to build images is a member 
-of the docker group by running the following command:
+of the +docker+ group by running the following command:
 
 	sudo useradd -G docker builduser
 
 You have to logout and login again to let this change become active.
 
-Once this is done you need to setup the docker storage backend.
-By default docker uses the device mapper to manage the storage for
+Once this is done you need to setup the Docker storage backend.
+By default Docker uses the device mapper to manage the storage for
 the containers it starts. Unfortunately, this does not work if the
 container is supposed to build images because it runs into conflicts 
 with tools like kpartx which itself maps devices using the device mapper.
 
-Fortunately, there is a solution for docker which allows us to use
+Fortunately, there is a solution for Docker which allows us to use
 +btrfs+ as the storage backend. In order to set this up, perform the
 following commands:
 
@@ -93,17 +93,17 @@ following commands:
 	$ sudo vi /etc/sysconfig/docker
 	DOCKER_OPTS="-s btrfs"
 
-Finally start the docker daemon:
+Finally start the Docker daemon:
 
 	systemctl restart docker
 
-== Setting up kiwi build box
+== Setting up the kiwi Build Box
 
-In order to build in a contained environment docker has to start a
+In order to build in a contained environment Docker has to start a
 privileged system container. Such a container must be
-imported before docker can use it.
+imported before Docker can use it.
 
-=== Download kiwi build box
+=== Download the kiwi Build Box
 
 For the purpose of calling kiwi inside
 the container pre-build container images are available at http://download.opensuse.org/repositories/Virtualization:/Appliances:/Images/images.
@@ -113,12 +113,12 @@ who intends to build images. As of today the container
 box is based on openSUSE 13.1. This system is able to build images for the
 openSUSE distributions >= 13.1 as well as for SLE11, SLE12 and RHEL6,
 RHEL7. Once you have downloaded the container, unpack the tarball.
-Inside of the tarball there is the real docker container image which
-itself is also a tarball and needed for the docker import command.
+Inside of the tarball there is the real Docker container image which
+itself is also a tarball and needed for the Docker import command.
 
-=== Import kiwi build box
+=== Import the kiwi Build Box
 
-Importing images to docker is done by the following command which also
+Importing images to Docker is done by the following command which also
 should be done as the user who is intended to build images:
 
        cat Docker-openSUSE-13.1-docker.*.tar.xz |\
@@ -127,21 +127,21 @@ should be done as the user who is intended to build images:
 If you have completed this step you are ready for building images in a
 contained environment.
 
-== Building with dice
+== Building with +dice+
 
 If you build in a contained environment, there is no need to have kiwi
 installed on the host system: kiwi is part of the container and is only called
 there. However, a kiwi image description and some metadata defining how to run
 the container are required as input data.
 
-=== Selecting a kiwi template
+=== Selecting a kiwi Template
 
 If you don't have a kiwi description select one from the templates
 shipped with kiwi, for example an openSUSE 13.1 JeOS image:
 
 	rsync -zavL /usr/share/kiwi/image/suse-13.1-JeOS /tmp/
 
-=== Adding a Dicefile
+=== Adding a Dice File
 
 The Dicefile is the configuration file for the dice buildsystem. All it needs
 to know is the username to access the container. Create the file
@@ -151,11 +151,11 @@ to know is the username to access the container. Create the file
    config.ssh_user = "vagrant"
    end
 
-=== Adding a Vagrantfile
+== Adding a Vagrant File
 
 Once you call dice to build the image it will call vagrant to bring up the
 container. In order to allow vagrant to do this we have to tell vagrant that
-it should use docker for this task and provide parameters on how to run the
+it should use Docker for this task and provide parameters on how to run the
 container. Create the file '/tmp/suse-13.1-JeOS/Vagrantfile' with the
 following content:
 
@@ -173,7 +173,7 @@ following content:
 
 Now you are done and ready to build.
 
-=== Building the image
+== Building the Image
 
     dice build /tmp/suse-13.1-JeOS
     dice status /tmp/suse-13.1-JeOS
