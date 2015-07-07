@@ -28,7 +28,7 @@ modules is created.
     mkdir -p /srv/tftpboot/boot/grub
 +
 2. Create the GRUB2 configuration file
-'/srv/tftpboot/boot/grub/boot/grub/grub.cfg' with the following content:
+'/srv/tftpboot/boot/grub/grub.cfg' with the following content:
 +
 ----
 set timeout=5
@@ -115,8 +115,9 @@ ifconfig $1 up
 brctl addif br0 $1
 ----
 
-If your setup is different make sure the client has access to the DHCP
-server and can download data via +tftp+.
+This setup requires the host system to be configured routing network traffic
+through a bridge device called +br0+. If your setup is different make sure
+the client has access to the DHCP server and can download data via +tftp+.
 
 
 .*TFTP Servers +atftp+ and +in.tftpd+*
