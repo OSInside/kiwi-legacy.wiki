@@ -6,8 +6,8 @@ storage container it already is. Creating a bootable live image with
 kiwi is not a problem, however deploying the live image on e.g the stick
 leads to problems like:
 
-* my data is gone when I dump the iso on the stick
-* I can't use the stick as simple container anymore because it
+* All data is gone when I dump the iso on the target device
+* I can't use the target device as simple container anymore because it
   has turned into the disk of an operating system
 
 Wouldn't it be nice to have a tool which allows to prepare such a stick
@@ -30,15 +30,16 @@ First you need a live image build with kiwi, which can be done as follows:
 
     kiwi --build suse-13.2-JeOS --type iso -d /tmp/mystick
 
-== Deploy to target device
+== Deploy to Target
 
 Any block device from which a computer can boot will work as potential
-target for the live system. Let's use a USB stick as example
+target for the live system. Let's use a USB stick as example:
 
-* plug in the USB stick and find out which device linux uses for the stick
-  Devices are listed in +/proc/partitions+. There must be one partition
-  containing a linux supported file system. In most cases, and also because
-  people use USB sticks on Windows too, this will be FAT or NTFS filesystem
+* Plug in the USB stick and find out which device name linux has assigned
+  to the stick. Partition devices are listed in +/proc/partitions+. There
+  must be one partition containing a linux supported file system. In most
+  cases, and also because people use USB sticks on Windows too, this will
+  be FAT or NTFS filesystem which are both supported on Linux.
 
 * Call livestick as follows:
 
