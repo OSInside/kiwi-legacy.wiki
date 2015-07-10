@@ -69,6 +69,6 @@ If you just mount the USB stick you can see the following new files
 
 For testing you can use a virtual machine like qemu as follows:
 
-    qemu /dev/<device>
+    qemu -m 1024 /dev/<device>
 
 Will boot your live image while you can use the stick as data container too
