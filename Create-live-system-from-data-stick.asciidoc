@@ -42,7 +42,8 @@ target for the live system. Let's use a USB stick as example
 
 * Call livestick as follows:
 
-    livestick /tmp/mystick/LimeJeOS-openSUSE-13.2.x86_64-1.13.2.iso /dev/<device>
+    cd /tmp/mystick
+    livestick LimeJeOS-openSUSE-13.2.x86_64-1.13.2.iso /dev/<device>
 
 If the process succeeded some data has been copied on the USB stick
 and the grub2 bootloader has been installed in the master boot record.
