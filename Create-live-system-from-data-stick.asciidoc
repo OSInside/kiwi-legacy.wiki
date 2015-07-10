@@ -1,0 +1,72 @@
+== Motivation
+
+Sometimes you have a USB stick or SD card or any other storage media
+in your hand and want to make it a live system in addition to the data
+storage container it already is. Creating a bootable live image with
+kiwi is not a problem, however deploying the live image on e.g the stick
+leads to problems like:
+
+* my data is gone when I dump the iso on the stick
+* I can't use the stick as simple container anymore because it
+  has turned into the disk of an operating system
+
+Wouldn't it be nice to have a tool which allows to prepare such a stick
+so that it can be both, a simple data container as well as a bootable
+live operating system ?
+
+Because I think it would be great I wrote a small tool called +livestick+
+which is able to deploy a +kiwi+ generated +live ISO+ image to a storage
+device without deleting any data on the device and without changing
+its partition layout or filesystem.
+
+The technology behind the tool uses grub2's loopback support as well
+as the overlayfs filesystem to activate persistent writing of data
+into a cowfile when in live OS mode. That also means only distributions
+supporting these technologies will work with +livestick+
+
+== Preparation
+
+First you need a live image build with kiwi, which can be done as follows:
+
+    kiwi --build suse-13.2-JeOS --type iso -d /tmp/mystick
+
+== Deploy to target device
+
+Any block device from which a computer can boot will work as potential
+target for the live system. Let's use a USB stick as example
+
+* plug in the USB stick and find out which device linux uses for the stick
+  Devices are listed in +/proc/partitions+. There must be one partition
+  containing a linux supported file system. In most cases, and also because
+  people use USB sticks on Windows too, this will be FAT or NTFS filesystem
+
+* Call livestick as follows:
+
+    livestick /tmp/mystick/LimeJeOS-openSUSE-13.2.x86_64-1.13.2.iso /dev/<device>
+
+If the process succeeded some data has been copied on the USB stick
+and the grub2 bootloader has been installed in the master boot record.
+If you just mount the USB stick you can see the following new files
+
+    boot/LimeJeOS-openSUSE-13.2.x86_64-1.13.2.iso
+    boot/cowfile
+    boot/grub2/...
+    boot/memtest
+
+* +LimeJeOS-openSUSE-13.2.x86_64-1.13.2.iso+ is the kiwi live image iso file which will
+  be loopback mounted if you boot from the stick
+
+* +cowfile+ is the file used together with the overlayfs filesystem and stores all
+  data written while you work in the live system
+
+* +grub2+ contains all bootloader relevant data like theme, configuration, fonts, etc...
+
+* +memtest+ is the memtest binary to allow checking the main memory of the system
+
+== Testing the live image
+
+For testing you can use a virtual machine like qemu as follows:
+
+    qemu /dev/<device>
+
+Will boot your live image while you can use the stick as data container too
