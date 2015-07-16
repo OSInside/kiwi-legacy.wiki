@@ -97,13 +97,18 @@ Finally start the Docker daemon:
 
 	systemctl restart docker
 
-== Setting up the kiwi Build Box
+=== Setting up the kiwi Build Box
 
 In order to build in a contained environment Docker has to start a
 privileged system container. Such a container must be
 imported before Docker can use it.
 
-=== Download the kiwi Build Box
+There are two ways to import a kiwi Build Box to docker
+
+1. Download from the openSUSE Buildservice and manually import
+2. Use docker to pull the box from dockerhub
+
+=== Download/Import kiwi Build Box from the +openSUSE BuildService+
 
 For the purpose of calling kiwi inside
 the container pre-build container images are available at http://download.opensuse.org/repositories/Virtualization:/Appliances:/Images/images.
@@ -116,16 +121,18 @@ RHEL7. Once you have downloaded the container, unpack the tarball.
 Inside of the tarball there is the real Docker container image which
 itself is also a tarball and needed for the Docker import command.
 
-=== Import the kiwi Build Box
-
 Importing images to Docker is done by the following command which also
 should be done as the user who is intended to build images:
 
-       cat Docker-openSUSE-13.1-docker.*.tar.xz |\
-       docker import - kiwi-build-box:new
+    cat Docker-openSUSE-13.1-docker.*.tar.xz |\
+    docker import - kiwi-build-box:new
 
-If you have completed this step you are ready for building images in a
-contained environment.
+=== Pull the kiwi Build Box from +dockerhub+
+
+    docker pull schaefi/kiwi-build-box:latest
+
+If one of the two steps above has been completed you are ready for
+building images in a contained environment.
 
 == Building with +dice+
 
@@ -141,17 +148,65 @@ shipped with kiwi, for example an openSUSE 13.1 JeOS image:
 
 	rsync -zavL /usr/share/kiwi/image/suse-13.1-JeOS /tmp/
 
-=== Adding a Dice File
+=== Deciding for a build system backend
+
+If you build with dice there are currently three build system backends
+available:
+
+1. host buildsystem: dice builds on the host like if you would call kiwi
+   on the host directly
+
+2. vagrant buildsystem: dice uses vagrant to run a virtual system which
+   could also be a container and build the image on this machine
+
+3. docker buildsystem: dice uses docker directly to run the build in
+   a container
+
+With this article I describe how to build images in a docker
+container. Thus the natural choice for the buildsystem is the docker
+buildsystem. However vagrant provides a nice interface to provision
+a system before the actual kiwi image build starts. This means if
+you need to bring in additional content or logic before the build
+can start the vagrant buildsystem configured to use docker would
+also be an option.
+
+=== Building with the docker buildsystem
+
+The following section describes how to setup dice for a plain docker build
+
+==== The Dice File
 
 The Dicefile is the configuration file for the dice buildsystem. All it needs
-to know is the username to access the container. Create the file
+to know for a plain docker based build process is the selection of the
+buildhost to be a docker container. Create the file
+'/tmp/suse-13.1-JeOS/Dicefile' with the following content:
+
+    Dice.configure do |config|
+      config.buildhost = :DOCKER
+    end
+
+After this setup you can continue with +Building the image+
+
+
+=== Building with the vagrant buildsystem
+
+The following sections describes how to setup dice to use docker in
+combination with vagrant as provisioning system
+
+==== The a Dice File
+
+The Dicefile is the configuration file for the dice buildsystem. All it needs
+to know is the username to access the container. This is because in vagrant
+access to the system is handled over ssh. vagrant is also the default
+buildsystem in dice which means in contrast to the docker buildsystem we do
+not have to actively select it. Create the file
 '/tmp/suse-13.1-JeOS/Dicefile' with the following content:
 
    Dice.configure do |config|
-   config.ssh_user = "vagrant"
+     config.ssh_user = "vagrant"
    end
 
-== Adding a Vagrant File
+==== The Vagrant File
 
 Once you call dice to build the image it will call vagrant to bring up the
 container. In order to allow vagrant to do this we have to tell vagrant that
@@ -171,9 +226,9 @@ following content:
       end
     end
 
-Now you are done and ready to build.
+After this setup you can continue with +Building the image+
 
-== Building the Image
+=== Building the Image
 
     dice build /tmp/suse-13.1-JeOS
     dice status /tmp/suse-13.1-JeOS
