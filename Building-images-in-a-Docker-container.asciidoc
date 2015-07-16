@@ -108,7 +108,7 @@ There are two ways to import a kiwi Build Box to docker
 1. Download from the openSUSE Buildservice and manually import
 2. Use docker to pull the box from dockerhub
 
-=== Download/Import kiwi Build Box from the +openSUSE BuildService+
+=== Download the kiwi Build Box from the +openSUSE BuildService+
 
 For the purpose of calling kiwi inside
 the container pre-build container images are available at http://download.opensuse.org/repositories/Virtualization:/Appliances:/Images/images.
