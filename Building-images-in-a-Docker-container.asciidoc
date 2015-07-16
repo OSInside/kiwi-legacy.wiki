@@ -193,7 +193,7 @@ After this setup you can continue with +Building the image+
 The following sections describes how to setup dice to use docker in
 combination with vagrant as provisioning system
 
-==== The a Dice File
+==== The Dice File
 
 The Dicefile is the configuration file for the dice buildsystem. All it needs
 to know is the username to access the container. This is because in vagrant
