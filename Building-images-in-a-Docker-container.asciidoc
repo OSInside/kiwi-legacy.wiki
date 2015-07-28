@@ -22,21 +22,14 @@ builder.
 The following components are needed in order to build in a contained
 environment:
 
-1. +vagrant+ - a framework to run provision and control virtual machines
-   and container instances
-2. +dice+ - a containment build system for kiwi
+1. +dice+ - a containment build system for kiwi
+2. +vagrant+ - a framework to run provision and control virtual machines
+   and container instances. Only needed in combination with the dice vagrant build system. If you have complex provision tasks it's recommended to use vagrant.
 3. +docker+ - a container manager based on LXC
 4. +docker-ready+ kiwi build containers
 
 
-=== Installing +vagrant+
-
-Installing +vagrant+ is well documented at
-https://docs.vagrantup.com/v2/installation/index.html At the time this article
-was written the package vagrant-1.6.5-1.x86_64 was used.
-
 === Installing and Setting up +dice+
-
 
 +dice+ packages are available the respective buildservice project at http://download.opensuse.org/repositories/Virtualization:/Appliances.
 (Sources are available at https://github.com/schaefi/dice.)
@@ -46,14 +39,25 @@ providing an image description template fir building images.
 	sudo zypper ar <appropriate-distro-from-Virtualization-Appliances>
 	sudo zypper in dice kiwi-templates
 
-Once installed, the default ssh key allowing access to the
-container is needed. Please note that this is **not** a secure key because the
-private key is not protected, although this is normally not an issue for
-containers running locally. The following commands should not be executed as
-+root+, but rather as the user intending to build images.
+=== Installing +vagrant+
 
-	mkdir -p ~/.dice/key
-	cp -a /usr/share/doc/packages/dice/key/vagrant ~/.dice/key
+Installing +vagrant+ is well documented at
+https://docs.vagrantup.com/v2/installation/index.html At the time this article
+was written the package vagrant-1.6.5-1.x86_64 was used.
+
+Access to a machine started by vagrant is done through ssh exclusively.
+Because of that an initial key setup is required in the box vagrant should
+start. The kiwi provided build boxes includes the public key of the vagrant
+key pair and thus allows access. It is important to understand that the
+private vagrant key is **not** a secure key because the private key is not
+protected. However this is not a problem because vagrant creates a new
+key pair for each machine it starts. In order to allow vagrant the initial
+access and the creation of a new key pair, it's required to provide access
+to the insecure vagrant private key. The following commands should not be
+executed as +root+, but rather as the user intending to build images.
+
+    mkdir -p ~/.dice/key
+    cp -a /usr/share/doc/packages/dice/key/vagrant ~/.dice/key
 
 === Installing and Setting up Docker
 
