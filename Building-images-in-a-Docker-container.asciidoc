@@ -125,7 +125,7 @@ Importing images to Docker is done by the following command which also
 should be done as the user who is intended to build images:
 
     cat Docker-openSUSE-13.1-docker.*.tar.xz |\
-    docker import - kiwi-build-box:new
+      docker import - schaefi/kiwi-build-box:latest
 
 === Pull the kiwi Build Box from +dockerhub+
 
@@ -218,7 +218,7 @@ following content:
 
     Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
       config.vm.provider "docker" do |d|
-        d.image = "kiwi-build-box:new"
+        d.image = "schaefi/kiwi-build-box:latest"
         d.create_args = ["-privileged=true", "-i", "-t"]
         # start the sshd in foreground to keep the container in running state
         d.cmd = ["/usr/sbin/sshd", "-D"]
