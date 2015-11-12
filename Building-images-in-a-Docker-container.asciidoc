@@ -32,12 +32,12 @@ environment:
 === Installing and Setting up +dice+
 
 +dice+ packages are available the respective buildservice project at http://download.opensuse.org/repositories/Virtualization:/Appliances.
-(Sources are available at https://github.com/schaefi/dice.)
+(Sources are available at https://github.com/schaefi/dice .)
 In addition to installing dice, it is recommended to install +kiwi-templates+
-providing an image description template fir building images.
+providing an image description template for building images.
 
 	sudo zypper ar <appropriate-distro-from-Virtualization-Appliances>
-	sudo zypper in dice kiwi-templates
+	sudo zypper in ruby2.1-rubygem-dice kiwi-templates
 
 === Installing +vagrant+
 
@@ -57,7 +57,7 @@ to the insecure vagrant private key. The following commands should not be
 executed as +root+, but rather as the user intending to build images.
 
     mkdir -p ~/.dice/key
-    cp -a /usr/share/doc/packages/dice/key/vagrant ~/.dice/key
+    cp -a /usr/share/doc/packages/ruby2.1-rubygem-dice/key ~/.dice/key
 
 === Installing and Setting up Docker
 
@@ -218,6 +218,7 @@ it should use Docker for this task and provide parameters on how to run the
 container. Create the file '/tmp/suse-13.1-JeOS/Vagrantfile' with the
 following content:
 
+```
     VAGRANTFILE_API_VERSION = "2"
 
     Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
@@ -229,6 +230,7 @@ following content:
         d.has_ssh = true
       end
     end
+```
 
 After this setup you can continue with +Building the image+
 
