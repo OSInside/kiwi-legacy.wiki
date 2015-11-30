@@ -11,15 +11,20 @@ This article describes how to setup a network boot environment which
 works for EFI netboot clients and how to test it using a virtual client
 if no real EFI client is available
 
-Ii is assumed that all the necessary preparations to netboot a BIOS based client
-have been done and are working. This the article describes the changes to this
-setup required for netbooting EFI machines.
+It is assumed that all the necessary preparations to netboot a BIOS
+based client have been done and are working. This the article describes
+the changes to this setup required for netbooting EFI machines.
 
 == Preparing a Netboot Environment
 
 In order to support EFI boot the grub2 bootloader is used and an
-an EFI image containing an embedded configuration file and all required
+EFI image containing an embedded configuration file and all required
 modules is created.
+
+If grub2 is not option for you or the generated module does not work
+as expected you could also have a look at the __iPXE__ project and the
+explanations from Roger Whittaker here:
+http://doc.rogerwhittaker.org.uk/ipxe-installation-and-EFI
 
 === Setting up a Netboot GRUB2 Configuration File
 
