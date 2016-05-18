@@ -12,7 +12,7 @@ works for EFI netboot clients and how to test it using a virtual client
 if no real EFI client is available
 
 It is assumed that all the necessary preparations to netboot a BIOS
-based client have been done and are working. This the article describes
+based client have been done and are working. This article describes
 the changes to this setup required for netbooting EFI machines.
 
 == Preparing a Netboot Environment
