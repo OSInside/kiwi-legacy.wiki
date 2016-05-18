@@ -73,7 +73,7 @@ menuentry 'Linux diskless' --class os {
 
 The image represents the former pxelinux.0 loader and must
 be a static EFI image which can be just called by EFI. The machine
-on which you the following command has to provide the GRUB2 EFI modules
+on which you execute the following command has to provide the GRUB2 EFI modules
 and tools:
 
 
