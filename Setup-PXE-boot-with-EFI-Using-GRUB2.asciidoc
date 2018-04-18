@@ -51,7 +51,8 @@ menuentry 'Linux diskless' --class os {
      set net_default_server=192.168.100.2
 
      ### the below is not necessary, because EFI firmware has booted grub2 via pxe and
-     ### already set up a proper interface config
+     ### already set up a proper interface config.  You have to include the efinet module
+     ### into the grub core for this propagation to work!
      ## auto dhcp setup did not work for me, no idea why
      ## net_bootp
      #
@@ -83,6 +84,7 @@ and tools:
     grub2-mkstandalone \
       -d /usr/lib/grub2/x86_64-efi/ \
       -O x86_64-efi \
+      --modules="efinet http"
       --fonts="unicode" \
       -o bootx64.efi \
     boot/grub/grub.cfg
